@@ -1,20 +1,15 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Memora — Personal Memory Museum
 
-# Run and deploy your AI Studio app
+An interactive 3D virtual museum web app where anyone can curate their favorite memories framed photographs, letters, music, and personal stories and share them with loved ones.
 
-This contains everything you need to run your app locally.
+## Features
+- **3D Virtual Gallery:** Walk through and explore exhibits rendered with Three.js.
+- **Creator Studio:** Add photos, videos, letters, and customize your gallery space.
+- **Themes & Atmosphere:** Switch between curated museum themes with a built-in music player.
+- **Personal Touches:** Includes an invitation entrance screen, a virtual letter experience, and a visitor guestbook.
+- **Shareable Links:** Send a private link so friends and family can visit your museum.
 
-View your app in AI Studio: https://ai.studio/apps/e9d1d3f2-511f-4b04-ae43-4d7d5e2bc663
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Tech Stack
+- **Frontend:** React 19, TypeScript, Vite
+- **3D Engine:** Three.js
+- **Styling:** Tailwind CSS v4, Lucide React
