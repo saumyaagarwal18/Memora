@@ -1,0 +1,1132 @@
+# MASTER WEBSITE DEVELOPMENT PROMPT — MEMORA: THE PERSONAL MEMORY MUSEUM
+
+Build a fully functional, immersive, interactive 3D website where people can create personalised virtual museums filled with memories and share them with their loved ones through a private link.
+
+The central idea is to let someone create a beautiful virtual museum dedicated to another person, a relationship, a friendship, family, a pet, a journey, childhood, or any meaningful part of their life. The receiver should be able to open the link, discover a personalised invitation, read a letter, enter the museum, and explore photographs, videos, messages, voice notes and other memories as if they are physically visiting a real museum.
+
+**This must NOT be a normal photo gallery, a scrolling webpage, or a static 3D background with images placed over it. Build a genuinely interactive virtual museum with 3D architecture, realistic-looking exhibits, smooth camera movement, clickable photographs, personal stories, music and a complete visitor experience.**
+
+Use my uploaded reference video as the visual and interaction inspiration. Recreate the overall journey shown in it: an illustrated museum invitation, a two-page letter, an entrance hall, photographs displayed on both walls, a long decorated gallery corridor, individual featured memories and a large scrapbook-style photo collage.
+
+The reference's pink-and-cream appearance is only one possible theme. Every museum creator must be able to customise the appearance of their own museum.
+
+---
+
+# PART 1 — TWO COMPLETELY SEPARATE EXPERIENCES
+
+The website must have two distinct interfaces.
+
+## A. Museum Creator Experience
+
+This is the private dashboard where the person creating the museum can:
+
+- Create a new museum.
+- Choose its name and recipient.
+- Select the museum's architectural layout.
+- Customise the entire visual appearance.
+- Upload photographs, videos, letters and voice recordings.
+- Write personal messages and captions.
+- Arrange memories on different walls and in different rooms.
+- Choose background music.
+- Preview the museum as a visitor.
+- Publish the museum.
+- Generate a unique shareable link.
+- Manage privacy and visitor permissions.
+- Edit or update the museum whenever necessary.
+
+The creator must be able to perform all these tasks without knowing programming or 3D modelling.
+
+## B. Museum Visitor Experience
+
+This is the public-facing experience opened by the receiver through the shared link.
+
+The receiver must NOT see the creator's dashboard, editing tools, upload buttons or administrative controls.
+
+The visitor should only see the invitation, letter, museum environment, photographs, memories, music and other content deliberately published by the creator.
+
+The visitor experience should be emotional, immersive, elegant and easy to navigate.
+
+---
+
+# PART 2 — THE COMPLETE RECEIVER EXPERIENCE
+
+Build the following experience in this exact sequence.
+
+## SCREEN 1 — THE PERSONAL MUSEUM INVITATION
+
+When the receiver opens the private museum link, do not immediately show the 3D museum.
+
+First, display a full-screen personalised invitation.
+
+The invitation should look like a beautifully designed physical postcard or museum invitation floating in the centre of the screen.
+
+### Background
+
+The background should cover the entire browser window.
+
+Depending on the creator's selected theme, it could be:
+
+- A soft colour gradient.
+- Textured paper.
+- A blurred photograph.
+- A floral background.
+- A starry night sky.
+- A subtle decorative pattern.
+- A minimal solid-colour background.
+
+Add gentle depth through shadows, lighting, subtle particles or slow-moving decorative effects. Keep the background elegant and avoid excessive animation.
+
+### Invitation card
+
+The card should be the central visual element.
+
+Create a detailed illustrated museum building on the front of the card.
+
+The illustration should contain:
+
+- A symmetrical museum facade.
+- A central entrance with double doors.
+- Windows on either side.
+- Decorative columns or architectural details.
+- A roof or upper architectural feature.
+- Small decorative elements matching the selected museum theme.
+- A subtle shadow beneath the illustration.
+
+Display personalised text such as:
+
+**A Museum of Our Memories**
+
+*A little place made especially for you.*
+
+Also show the sender's name or initials and an invitation date if provided.
+
+Include a clear interaction button:
+
+**OPEN YOUR INVITATION**
+
+The card should have realistic paper depth, elegant typography and a smooth hover effect.
+
+The creator must be able to customise the building illustration, card background, typography, colours and decorative elements.
+
+### Invitation animation
+
+When the receiver clicks the invitation:
+
+1. The card gently lifts from the background.
+2. It rotates or unfolds like a real physical invitation.
+3. The inside of the invitation becomes visible.
+4. A two-page personal letter is revealed.
+
+Do not simply replace one webpage with another. Make this a smooth visual transition.
+
+---
+
+## SCREEN 2 — THE PERSONAL TWO-PAGE LETTER
+
+After opening the invitation, show a realistic open letter.
+
+The letter should resemble two physical pages of elegant stationery.
+
+### Left page
+
+Display an optional:
+
+- Small illustration.
+- Personal photograph.
+- Flower or decorative element.
+- Stamp or symbol.
+- Date.
+- Short introductory heading.
+
+### Right page
+
+Display the personal letter written by the creator.
+
+For example:
+
+"Dear You,
+
+I wanted to create something a little different for you. A place where all the little moments, unforgettable days and memories that mean so much could live together.
+
+So I made this little museum.
+
+Take your time, explore every room, and discover the memories I've collected for you."
+
+This is only sample text. The actual letter must come from the creator.
+
+Use an elegant handwritten-style font for the personal message while keeping it easy to read.
+
+The pages should have:
+
+- A subtle paper texture.
+- Slightly imperfect or decorative edges.
+- Realistic shadows.
+- A visible centre fold.
+- Carefully spaced typography.
+- Optional small illustrations and ornaments.
+
+Allow the creator to customise the paper style, font, text colour and decorations.
+
+At the bottom, include:
+
+**ENTER THE MUSEUM**
+
+When the receiver clicks it, the letter should close or move away, followed by a cinematic transition into the 3D museum entrance.
+
+This deliberate interaction should also be used to initiate audio playback where required by browser autoplay restrictions.
+
+---
+
+## SCREEN 3 — THE MUSEUM ENTRANCE AND ENTRANCE HALL
+
+After the letter closes, transition the camera through the museum entrance.
+
+The receiver should feel as if they are entering a real building.
+
+Create a fully modelled 3D entrance hall.
+
+### Overall architecture
+
+The entrance hall should be a spacious rectangular room.
+
+The receiver should initially stand near the entrance, looking straight into the museum.
+
+The room should contain:
+
+- A long central walking path.
+- A left wall with framed photographs.
+- A right wall with framed photographs.
+- An open doorway or decorative arch at the far end.
+- A visible continuation into the next gallery.
+- A ceiling with architectural detail.
+- A realistic floor with texture and lighting.
+
+The environment should have depth and proper perspective.
+
+### Floor
+
+Create a real-looking floor surface rather than a flat colour.
+
+Allow the creator to select:
+
+- Polished marble.
+- Wooden flooring.
+- Patterned tiles.
+- Stone.
+- Carpet.
+- Custom colours and textures.
+
+Add subtle reflections and realistic shadows.
+
+### Walls
+
+Walls should have realistic surface materials and architectural details.
+
+Possible details include:
+
+- Painted plaster.
+- Wallpaper.
+- Decorative moulding.
+- Raised rectangular wall panels.
+- Wooden panelling.
+- Skirting boards.
+- Subtle texture and depth.
+
+### Ceiling
+
+The ceiling should be part of the 3D environment.
+
+Include options for:
+
+- Recessed lights.
+- Decorative ceiling panels.
+- Ceiling borders.
+- Chandeliers.
+- Pendant lights.
+- Wooden beams.
+- Ornamental patterns.
+
+Use lighting that makes the museum feel warm, welcoming and atmospheric.
+
+### Entrance doors
+
+The entrance may have elegant double doors behind the visitor.
+
+At the opposite end, display an archway or doorway leading into the next gallery.
+
+The receiver should be able to see that the museum continues beyond the entrance hall.
+
+### First photographs
+
+Display photographs on both sides of the entrance hall.
+
+Arrange three or four photographs on each side, depending on the creator's content.
+
+Each photograph should be:
+
+- Positioned at realistic eye level.
+- Mounted directly onto the 3D wall.
+- Surrounded by a physical-looking frame.
+- Given a subtle shadow.
+- Accompanied by a small caption or museum label.
+
+The first wall should introduce the memories rather than immediately overwhelm the visitor.
+
+At the end of the room, add an optional title plaque such as:
+
+**THE BEGINNING**
+
+Below it, display a short introduction written by the creator.
+
+---
+
+# PART 3 — THE PHYSICAL PHOTO DISPLAY SYSTEM
+
+This is one of the most important features.
+
+Photographs must look like real physical exhibits attached to the museum walls. They must not look like ordinary rectangular website images.
+
+Every photograph should be a separate 3D object or exhibit component.
+
+### Layers of a photograph display
+
+Build each display using the following layers:
+
+1. Wall surface behind the photograph.
+2. Soft shadow behind the frame.
+3. Outer physical frame.
+4. Optional inner mat or border.
+5. Uploaded photograph.
+6. Optional subtle glass reflection.
+
+The frame should appear slightly raised from the wall.
+
+Use realistic proportions and avoid excessively thick frames.
+
+### Frame styles
+
+Allow creators to select different styles.
+
+**Minimalist frame**
+- Thin black, white or neutral border.
+- Clean rectangular appearance.
+- Optional white mat.
+
+**Vintage frame**
+- Decorative gold or carved wooden edges.
+- Antique appearance.
+- Suitable for traditional museums.
+
+**Polaroid frame**
+- White border around the photograph.
+- Larger white area underneath for a handwritten caption.
+- Optional tape or pin details.
+
+**Floating frame**
+- Minimal border.
+- Small gap or shadow between the frame and wall.
+- Modern gallery appearance.
+
+**Custom frame**
+- Creator chooses the colour, material, thickness, shape and border.
+
+### Photograph positioning
+
+Allow different arrangements:
+
+- Symmetrical museum layout.
+- Chronological timeline.
+- Scrapbook-style arrangement.
+- Large central photograph surrounded by smaller photographs.
+- Mixed exhibition layout.
+
+The creator must be able to drag, resize, rotate and reposition photographs through a visual editor.
+
+The system must prevent photographs from unintentionally overlapping, floating away from the wall or intersecting with other objects.
+
+### Museum labels
+
+Every photograph can have a small label underneath it.
+
+The label can include:
+
+- Memory title.
+- Date.
+- Location.
+- Short caption.
+- Optional decorative symbol.
+
+For example:
+
+**THE DAY WE WENT TO THE BEACH**
+
+18 AUGUST 2025
+
+"One of those days I wish I could experience all over again."
+
+The labels should look like physical museum information plaques, not website cards.
+
+Allow creators to customise the plaque material, colour, size, typography and position.
+
+---
+
+# PART 4 — WHAT HAPPENS WHEN THE RECEIVER CLICKS A PHOTO?
+
+Every photograph must be interactive.
+
+When the receiver clicks or taps a photograph:
+
+1. The camera gently moves closer to the selected exhibit.
+2. The surrounding environment becomes slightly dimmer or softly blurred.
+3. The photograph enlarges while maintaining its original aspect ratio.
+4. A personal story panel appears beside or underneath it.
+5. The receiver can read the complete memory.
+6. The receiver can browse any additional photographs or media attached to that memory.
+7. A close or back action returns the receiver to the same position in the museum.
+
+### Detailed memory-view layout
+
+Use a two-column layout where possible.
+
+**Left side: Photograph**
+
+Display the selected photograph in a large, high-quality frame.
+
+Maintain its original proportions and avoid cropping important details.
+
+**Right side: Personal story panel**
+
+Display:
+
+- Memory title.
+- Date.
+- Location.
+- Full personal description.
+- Handwritten-style quotation.
+- Additional information provided by the creator.
+
+For example:
+
+**A DAY TO REMEMBER**
+
+18 AUGUST 2025
+
+"I still remember this day. We had no plans, no rush, and no idea that such a simple moment would become one of my favourite memories."
+
+"Some moments deserve their own place in time."
+
+This is sample content only.
+
+### Multiple photographs in one memory
+
+If a memory contains several photographs, allow the receiver to:
+
+- Move between them using arrows.
+- Swipe on mobile.
+- View a small thumbnail strip.
+- Open a photograph in a larger view.
+
+### Additional media
+
+Support:
+
+**Videos:** Display a play button and play the video inside the exhibit.
+
+**Voice notes:** Provide a play/pause button, progress bar and duration.
+
+**Letters:** Display uploaded letter images or readable text in an elegant document layout.
+
+**Audio:** Allow the receiver to listen to recorded messages.
+
+Do not let the story panel cover the photograph. Keep the visual balance elegant and readable.
+
+---
+
+# PART 5 — THE FIRST MEMORY EXHIBITION
+
+After the entrance hall, the receiver should enter the first proper memory exhibition.
+
+This area should introduce the main collection.
+
+### Left wall
+
+Display a balanced collection of photographs.
+
+Use a mixture of:
+
+- Portrait photographs.
+- Landscape photographs.
+- Square photographs.
+
+Each should have its own physical frame, shadow and caption.
+
+### Right wall
+
+Display another collection of memories.
+
+These could represent a different period, event or theme.
+
+### Centre or end wall
+
+Display a larger museum title plaque.
+
+Possible headings:
+
+- Our Favourite Moments.
+- The Beginning.
+- Little Things That Matter.
+- A Collection of Us.
+- Chapters of Our Story.
+
+Below the heading, show a short introductory message.
+
+The floor should remain open and uncluttered.
+
+Add subtle lighting that focuses attention on the photographs.
+
+The receiver should be able to approach and click any photograph.
+
+When hovering over a photograph, show a very subtle highlight or glow to indicate that it is interactive.
+
+---
+
+# PART 6 — THE LONG MAIN MUSEUM CORRIDOR
+
+This should be one of the most visually impressive areas and should closely follow the long, symmetrical corridor shown in my reference video.
+
+Create a long 3D architectural hallway.
+
+### Shape and structure
+
+- Long rectangular corridor.
+- Central walking path.
+- Two extended side walls.
+- Clear vanishing point.
+- Arched doorway at the far end.
+- Connected architecture.
+- Visible depth and perspective.
+
+### Walls
+
+Allow decorative wall panels and mouldings.
+
+For a reference-inspired theme, use:
+
+- Soft pink or cream paint.
+- Raised rectangular panels.
+- Decorative borders.
+- Slightly darker baseboards.
+- Repeated wall sections.
+
+### Ceiling
+
+Create a detailed ceiling with:
+
+- Decorative panels.
+- Repeated architectural sections.
+- Recessed lighting.
+- Small chandeliers or pendant lights.
+- Ornamental borders.
+- A central lighting arrangement that guides the visitor down the corridor.
+
+### Floor
+
+Use:
+
+- Polished marble or stone.
+- Subtle light reflections.
+- A decorative border.
+- A continuous flooring pattern.
+
+### Photographs
+
+Display framed memories on both walls at approximately eye level.
+
+Use different sizes and orientations.
+
+Do not make every photograph identical.
+
+Create visual variety using:
+
+- Large landscape photographs.
+- Smaller portrait photographs.
+- Square frames.
+- Groups of three or four images.
+- Occasional large featured memories.
+
+Between photograph groups, allow creators to add:
+
+- Short quotations.
+- Date plaques.
+- Chapter headings.
+- Framed letters.
+- Video screens.
+- Decorative objects.
+- Small sculptures or flowers.
+
+The visitor should be able to walk through the corridor, stop at any exhibit and interact with it.
+
+At the end, show a beautiful archway or doorway with a glimpse of the next room.
+
+---
+
+# PART 7 — INDIVIDUAL FEATURED MEMORY EXHIBITS
+
+Create special displays for particularly meaningful memories.
+
+These should look different from ordinary framed photographs.
+
+### Layout
+
+Use one large photograph on one side and a separate personal message panel on the other.
+
+The photograph should have:
+
+- A large physical frame.
+- A subtle wall shadow.
+- Appropriate lighting.
+- A realistic image aspect ratio.
+
+The writing panel should have:
+
+- A handwritten-style font.
+- A paper-like or customised background.
+- A small heading.
+- A personal story.
+- An optional date.
+- Decorative details.
+
+Allow the creator to choose:
+
+1. Photograph on the left, writing on the right.
+2. Writing on the left, photograph on the right.
+3. Photograph above, writing underneath.
+4. Photograph in the centre with a message below.
+
+The receiver should be able to enlarge the photograph and open the full story.
+
+These displays should be suitable for important memories such as birthdays, first meetings, trips, graduations, celebrations and meaningful everyday moments.
+
+---
+
+# PART 8 — THE SCRAPBOOK AND PHOTO COLLAGE WALL
+
+Create a separate exhibition area containing a large collage of memories.
+
+This should contrast with the formal museum corridor.
+
+The wall should feel personal, playful and scrapbook-inspired.
+
+### Visual design
+
+- Large wall covered with photographs.
+- Mixture of portrait, landscape and square photographs.
+- Polaroid-style white borders.
+- Small pieces of decorative tape.
+- Pin details.
+- Slightly rotated photographs.
+- Handwritten captions.
+- Dates and little notes.
+- Stickers and illustrations.
+- Optional decorative paper backgrounds.
+
+The photographs must still be arranged intentionally.
+
+Avoid random overlapping or clutter that makes them difficult to view.
+
+### Interaction
+
+When the receiver hovers over a photograph:
+
+- Slightly enlarge it.
+- Show its caption.
+- Apply a subtle highlight.
+
+When clicked:
+
+- Open the complete memory.
+- Show its personal story.
+- Display attached photographs, videos or audio.
+
+On mobile, tapping a photograph should perform the same action.
+
+---
+
+# PART 9 — CUSTOMISABLE MUSEUM ARCHITECTURE AND BACKGROUNDS
+
+Do not force every museum to use pink and cream.
+
+The entire architecture and appearance must be customisable by the creator.
+
+Provide starting themes such as:
+
+**1. Romantic Pastel Museum**
+- Pink and cream walls.
+- Decorative arches.
+- Floral elements.
+- Soft warm lighting.
+- Elegant mouldings.
+
+**2. Vintage Museum**
+- Dark wooden walls.
+- Antique frames.
+- Old-paper textures.
+- Warm lamps.
+- Classic flooring.
+
+**3. Modern Art Museum**
+- White or concrete walls.
+- Minimal frames.
+- Geometric architecture.
+- Clean lighting.
+- Modern flooring.
+
+**4. Garden Museum**
+- Glass ceilings.
+- Plants and flowers.
+- Natural lighting.
+- Greenery.
+- Garden-inspired decorations.
+
+**5. Celestial Museum**
+- Dark blue or purple walls.
+- Starry ceiling.
+- Glowing frames.
+- Dreamlike lighting.
+- Space-inspired details.
+
+**6. Scrapbook Museum**
+- Paper-textured walls.
+- Polaroid photographs.
+- Tape and pins.
+- Handwritten notes.
+- Colourful decorative details.
+
+These are presets only. Creators must be able to modify them freely.
+
+### Customisation controls
+
+Allow the creator to customise:
+
+- Wall colour.
+- Wall material.
+- Wall texture.
+- Floor colour.
+- Floor material.
+- Floor pattern.
+- Ceiling colour.
+- Ceiling height and design.
+- Architectural style.
+- Door and arch designs.
+- Columns and decorative mouldings.
+- Frame styles.
+- Frame thickness and colour.
+- Photograph size and placement.
+- Plaque styles.
+- Lighting colour and intensity.
+- Spotlights.
+- Ambient lighting.
+- Decorations.
+- Furniture.
+- Plants and flowers.
+- Typography.
+- Room backgrounds.
+
+Provide a real-time 3D preview so creators can immediately see how their changes affect the museum.
+
+---
+
+# PART 10 — MUSIC AND SOUNDTRACK SYSTEM
+
+Music is a core feature of the museum.
+
+The creator should be able to select music that has personal meaning for the receiver.
+
+### Music options
+
+Allow the creator to:
+
+- Add one song for the entire museum.
+- Add different songs for different rooms.
+- Create a playlist.
+- Reorder tracks.
+- Choose repeat or shuffle.
+- Adjust the starting volume.
+- Choose whether the music starts when the visitor enters.
+- Choose whether room transitions change the music.
+
+### Music player for the receiver
+
+Display a small, elegant floating music player near the bottom of the screen.
+
+It should contain:
+
+- Track title.
+- Optional album artwork.
+- Play/pause.
+- Previous and next.
+- Progress bar.
+- Volume.
+- Repeat.
+- Playlist controls.
+
+The music player should not dominate the museum view.
+
+The soundtrack should continue smoothly between rooms and should not unnecessarily restart.
+
+Support official, permitted integrations such as YouTube embeds and other available music providers, along with creator-uploaded audio where they have the necessary rights.
+
+Do not claim unrestricted access to the YouTube Music catalogue or implement unsupported playback methods. Respect music-provider terms, copyright and browser autoplay restrictions.
+
+The receiver must always have a clear way to pause or control the music.
+
+---
+
+# PART 11 — FINAL ROOM AND ENDING EXPERIENCE
+
+After exploring the museum, the receiver should reach a final, more intimate room.
+
+This is an additional feature to give the museum a meaningful ending.
+
+The final room should feel quieter and more personal than the other galleries.
+
+Include:
+
+- One large featured photograph.
+- A final letter or personal message.
+- A few meaningful decorations.
+- A small collection of favourite memories.
+- Warm lighting.
+- An elegant title.
+
+Possible heading:
+
+**AND THERE IS STILL SO MUCH MORE...**
+
+Below it, show the creator's final message.
+
+At the bottom, include an optional:
+
+**LEAVE A MEMORY**
+
+This opens a guestbook where the receiver can:
+
+- Write a response.
+- Upload a photograph, if allowed.
+- Leave a voice message.
+- Write a thank-you note.
+
+The creator must be able to enable or disable the guestbook and control whether submissions are immediately visible or require approval.
+
+---
+
+# PART 12 — RECEIVER NAVIGATION AND CONTROLS
+
+The receiver must feel as though they are walking through the museum.
+
+### Desktop and laptop
+
+Support:
+
+- Mouse movement to look around.
+- W, A, S and D for movement.
+- Arrow keys for movement.
+- Clicking photographs to interact.
+- Full-screen mode.
+- Optional click-to-move navigation for visitors who do not play games.
+
+### Mobile
+
+Support:
+
+- Touch-and-drag camera movement.
+- Virtual joystick or simple directional controls.
+- Tap-to-interact.
+- Swipe navigation between photographs.
+- Responsive museum layouts.
+
+The camera movement must be smooth and comfortable.
+
+Avoid sudden jumps, confusing camera rotations or excessive motion.
+
+### Floating museum interface
+
+Provide a small, elegant and translucent interface.
+
+Include:
+
+- Museum name.
+- Current room name.
+- Room navigation or map.
+- Music controls.
+- Full-screen button.
+- Help and movement instructions.
+- Return-to-entrance option.
+- Exit option.
+
+Keep the controls subtle so that the architecture and photographs remain the focus.
+
+Show simple movement instructions when the receiver first enters the museum. Allow the visitor to dismiss them.
+
+---
+
+# PART 13 — CREATOR DASHBOARD AND MUSEUM BUILDER
+
+Build a complete creator interface.
+
+### Step 1: Create a museum
+
+Ask the creator for:
+
+- Museum name.
+- Recipient's name.
+- Occasion or theme.
+- Welcome message.
+- Cover illustration or image.
+
+### Step 2: Choose a layout
+
+Provide selectable layouts:
+
+- Entrance hall with one corridor.
+- Multiple connected galleries.
+- Large open gallery.
+- Long symmetrical corridor.
+- Scrapbook exhibition.
+- Custom multi-room layout.
+
+### Step 3: Customise the architecture
+
+Provide visual controls for the walls, floors, ceilings, doors, arches, materials, colours, lights and decorations.
+
+### Step 4: Add memories
+
+Allow uploads of:
+
+- JPG and PNG photographs.
+- Videos.
+- Audio recordings.
+- Voice notes.
+- Letters and documents.
+- Other supported media.
+
+For each memory, provide fields for:
+
+- Title.
+- Date.
+- Caption.
+- Location.
+- Full story.
+- Optional quotation.
+- Additional media.
+
+### Step 5: Arrange exhibits
+
+Provide an intuitive visual editor.
+
+Allow the creator to:
+
+- Drag photographs onto walls.
+- Move photographs between rooms.
+- Resize frames.
+- Change frame styles.
+- Adjust spacing.
+- Reorder memories.
+- Add labels and plaques.
+- Add featured memory displays.
+- Create collage walls.
+- Add and arrange decorations.
+
+All changes should appear in a real-time 3D preview.
+
+### Step 6: Add music
+
+Allow music selection, track ordering, playlists and room-specific soundtracks.
+
+### Step 7: Preview
+
+Provide a **Preview as Visitor** button.
+
+The preview must show the actual visitor experience, including the invitation, letter, entrance, exhibits and navigation.
+
+### Step 8: Publish
+
+Provide a publish button that saves the museum and generates a unique shareable URL.
+
+The creator must be able to edit the museum after publishing.
+
+---
+
+# PART 14 — PRIVACY AND SHARING
+
+Every published museum should have a unique link.
+
+For example:
+
+`yourwebsite.com/museum/unique-museum-id`
+
+Provide privacy options:
+
+- Anyone with the link can view.
+- Password-protected access.
+- Private access for authorised users.
+- Optional link expiration.
+- Disable or enable guestbook submissions.
+
+Do not expose creator-only settings or private uploaded files to unauthorised users.
+
+Use secure access controls for media and museum data.
+
+The creator must be able to unpublish or revoke access to a museum.
+
+---
+
+# PART 15 — DESIGN AND DEVELOPMENT REQUIREMENTS
+
+Build this as a real full-stack web application, not a static demonstration.
+
+### Suggested technology stack
+
+**Frontend**
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion for interface animations.
+
+**3D museum**
+- Three.js.
+- React Three Fiber.
+- Drei for useful 3D helpers and controls.
+
+**Backend**
+- Supabase Authentication.
+- Supabase PostgreSQL database.
+- Supabase Storage for photographs, videos and audio.
+- Secure server-side access policies.
+
+**Music**
+- Official YouTube embed and IFrame Player API where appropriate.
+- Other permitted music integrations.
+- Uploaded audio with appropriate rights.
+
+### Functional requirements
+
+Every visible button and interaction must work.
+
+Do not create decorative buttons that do nothing.
+
+Implement:
+
+- Real account registration and login.
+- Persistent museum storage.
+- Real photograph and video uploads.
+- Real-time museum editor.
+- Persistent customisation settings.
+- Working room navigation.
+- Working photo interactions.
+- Working memory detail views.
+- Supported audio and video playback.
+- Music controls.
+- Unique museum URLs.
+- Privacy and access control.
+- Working visitor preview.
+- Guestbook functionality.
+- Responsive mobile support.
+
+Handle loading states, upload errors, invalid file types, missing content and network failures gracefully.
+
+Optimise media loading so large museums do not take too long to open.
+
+Use appropriate image compression, lazy loading and asset optimisation without sacrificing the visual quality of the exhibits.
+
+---
+
+# PART 16 — VISUAL QUALITY AND USER EXPERIENCE
+
+The final result should feel like a carefully designed digital experience rather than a typical website template.
+
+Prioritise:
+
+- Realistic 3D architecture.
+- Beautiful lighting.
+- Natural shadows.
+- Physical-looking photo frames.
+- Smooth camera movement.
+- Elegant typography.
+- Detailed textures.
+- Thoughtful spacing.
+- Cinematic transitions.
+- Emotional storytelling.
+- Consistent design across rooms.
+
+Avoid:
+
+- Flat gallery layouts.
+- Ordinary image grids as the main museum experience.
+- Generic dashboard styling inside the visitor museum.
+- Excessive buttons and menus.
+- Unnecessary popups.
+- Overly bright or distracting animations.
+- Floating photographs that do not appear attached to the walls.
+- Text that is too small to read.
+- Music that restarts every time the visitor changes rooms.
+- Fake interactions or placeholder functionality presented as finished features.
+
+The museum should look beautiful on desktop and remain usable on mobile devices.
+
+---
+
+# PART 17 — DEVELOPMENT PRIORITIES
+
+Do not attempt to build every advanced feature as an incomplete prototype.
+
+Build the website in working stages.
+
+**Stage 1 — Complete visitor experience**
+
+First create one complete working museum with:
+
+1. Personalised invitation.
+2. Animated two-page letter.
+3. 3D entrance hall.
+4. Main gallery corridor.
+5. Five clickable photographs.
+6. Individual photograph detail views.
+7. One featured memory display.
+8. One scrapbook collage wall.
+9. Continuous supported background music.
+10. Working desktop and mobile navigation.
+11. A shareable museum link.
+
+**Stage 2 — Creator dashboard**
+
+Implement authentication, museum creation, media uploads, memory editing, persistence and publishing.
+
+**Stage 3 — Visual customisation**
+
+Implement editable architecture, room layouts, materials, wall and floor colours, frames, lighting and decorations.
+
+**Stage 4 — Advanced memories and media**
+
+Add video exhibits, audio messages, letters, timelines, multiple rooms and advanced exhibit layouts.
+
+**Stage 5 — Advanced music and sharing**
+
+Add playlists, room-specific music, privacy settings, guestbook and visitor permissions.
+
+At every stage, make sure the existing features continue working.
+
+---
+
+# FINAL INSTRUCTION
+
+The most important goal is to recreate the feeling of entering a personal museum that someone has lovingly designed for another person.
+
+The receiver should not feel as though they are browsing an ordinary website. They should feel as though they have received a special invitation, opened a personal letter, walked into a beautiful building and started discovering memories that have been carefully collected and displayed for them.
+
+The photographs must look like physical exhibits mounted on the museum walls. The architecture must feel like a real space. The memories must open into personal stories. The music must create atmosphere. The entire museum must be customisable by the person who creates it.
+
+Use my uploaded reference video as the inspiration for the sequence and museum walkthrough, but create a more complete, polished, interactive and customisable experience.
+
+**Build the actual working application. Do not stop at a landing page, visual mockup, static prototype or a collection of non-functional screens.**

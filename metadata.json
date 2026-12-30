@@ -1,0 +1,6 @@
+{
+  "name": "Memora — Personal Memory Museum",
+  "description": "Create and share immersive 3D virtual museums filled with memories, framed photographs, letters, music, and personal stories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
