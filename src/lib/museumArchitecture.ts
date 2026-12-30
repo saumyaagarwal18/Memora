@@ -10,7 +10,7 @@ import {
   createFeaturedStoryPanelTexture,
   createScrapbookHeadingTexture,
 } from './threeTextures';
-import { buildExhibitDisplay, BuiltExhibit } from './exhibitBuilder';
+import { buildExhibitDisplay, buildEmptyFrameSlot, BuiltExhibit } from './exhibitBuilder';
 
 export interface FloorNavTarget {
   mesh: THREE.Mesh;
@@ -90,7 +90,7 @@ function createArchPartitionWall(
   mesh.castShadow = true;
   grp.add(mesh);
 
-  // Decorative arch surround trim (crisp straight jambs + exact semicircular torus ring — no curve notches!)
+  // Decorative arch surround trim
   if (archStyle !== 'rectangular') {
     const springY = doorH - r;
     const trimR = r + 0.08;
@@ -113,7 +113,6 @@ function createArchPartitionWall(
       grp.add(lJamb, rJamb, lCap, rCap, ring);
     });
   } else {
-    // Clean rectangular portal jambs & lintel
     const jambGeo = new THREE.BoxGeometry(0.14, doorH, depth + 0.08);
     const lJamb = new THREE.Mesh(jambGeo, trimMat);
     lJamb.position.set(-r - 0.05, doorH / 2, 0);
@@ -139,7 +138,6 @@ function createPottedTree(theme: ThemeConfig, contactTex: THREE.CanvasTexture): 
   const soilMat = new THREE.MeshStandardMaterial({ color: '#4A3A2E', roughness: 0.95 });
   const trunkMat = new THREE.MeshStandardMaterial({ color: '#6E5242', roughness: 0.9 });
 
-  // Soft contact shadow grounded flush at y = 0.015
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(1.4, 1.4),
     new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false, opacity: 0.65 })
@@ -148,7 +146,6 @@ function createPottedTree(theme: ThemeConfig, contactTex: THREE.CanvasTexture): 
   shadow.position.y = 0.015;
   grp.add(shadow);
 
-  // Pedestal urn via LatheGeometry
   const urnPts = [
     new THREE.Vector2(0.0, 0.0),
     new THREE.Vector2(0.28, 0.0),
@@ -172,7 +169,6 @@ function createPottedTree(theme: ThemeConfig, contactTex: THREE.CanvasTexture): 
   soil.position.y = 0.66;
   grp.add(soil);
 
-  // Curved primary trunk & limbs
   const trunkCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0.66, 0),
     new THREE.Vector3(0.06, 1.15, 0.03),
@@ -183,7 +179,6 @@ function createPottedTree(theme: ThemeConfig, contactTex: THREE.CanvasTexture): 
   trunk.castShadow = true;
   grp.add(trunk);
 
-  // Instanced botanical foliage leaves with organic tint variation
   const leafCount = 68;
   const leafGeo = new THREE.SphereGeometry(0.11, 7, 6);
   leafGeo.scale(1.4, 0.55, 0.9);
@@ -195,7 +190,7 @@ function createPottedTree(theme: ThemeConfig, contactTex: THREE.CanvasTexture): 
 
   for (let i = 0; i < leafCount; i++) {
     const phi = i * 2.39996;
-    const elev = (i / leafCount);
+    const elev = i / leafCount;
     const rad = 0.12 + (1 - Math.abs(elev - 0.5) * 1.4) * 0.44 * (0.65 + (i % 5) * 0.08);
     dummy.position.set(
       Math.cos(phi) * rad,
@@ -241,19 +236,16 @@ function createGalleryBench(theme: ThemeConfig, contactTex: THREE.CanvasTexture)
   shadow.position.y = 0.014;
   grp.add(shadow);
 
-  // Upholstered seat cushion
   const seat = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.14, 0.64), cushionMat);
   seat.position.y = 0.44;
   seat.castShadow = true;
   seat.receiveShadow = true;
   grp.add(seat);
 
-  // Frame rail
   const rail = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.07, 0.56), legMat);
   rail.position.y = 0.34;
   grp.add(rail);
 
-  // Four legs grounded at y=0
   const legGeo = new THREE.CylinderGeometry(0.032, 0.022, 0.34, 10);
   const legOffsets = [
     [-0.78, -0.22],
@@ -391,7 +383,6 @@ function createVelvetStanchionPair(
     grp.add(post);
   });
 
-  // Draped catenary velvet rope
   const ropeCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-half + 0.02, 0.84, 0),
     new THREE.Vector3(-half * 0.45, 0.56, 0),
@@ -406,7 +397,7 @@ function createVelvetStanchionPair(
   return grp;
 }
 
-// Ornate brass wall sconce with warm frosted glass globe (local +Z faces outward from wall)
+// Ornate brass wall sconce with warm frosted glass globe
 function createWallSconce(theme: ThemeConfig): THREE.Group {
   const grp = new THREE.Group();
   const brassMat = new THREE.MeshStandardMaterial({
@@ -445,7 +436,7 @@ function createWallSconce(theme: ThemeConfig): THREE.Group {
   return grp;
 }
 
-// Fluted museum display pedestal holding colorful floral vase, brass celestial globe, or glass bell-jar vitrine
+// Fluted museum display pedestal
 function createDisplayPedestal(
   theme: ThemeConfig,
   contactTex: THREE.CanvasTexture,
@@ -468,7 +459,6 @@ function createDisplayPedestal(
     roughness: 0.22,
   });
 
-  // Soft floor contact shadow
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(1.18, 1.18),
     new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false, opacity: 0.58 })
@@ -477,7 +467,6 @@ function createDisplayPedestal(
   shadow.position.y = 0.015;
   grp.add(shadow);
 
-  // Molded pedestal base, column, and cap (top surface at y = 1.04)
   const base = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.1, 0.62), trimMat);
   base.position.y = 0.05;
   base.castShadow = true;
@@ -531,7 +520,6 @@ function createDisplayPedestal(
     vase.castShadow = true;
     grp.add(vase);
 
-    // Colorful botanical bouquet stems & blooms
     const stemMat = new THREE.MeshStandardMaterial({ color: '#3F6F49', roughness: 0.8 });
     const bloomSpecs: Array<{ pos: [number, number, number]; color: string; r: number }> = [
       { pos: [0, 0.82, 0], color: '#E04E72', r: 0.082 },
@@ -561,7 +549,6 @@ function createDisplayPedestal(
       grp.add(bloom);
     });
   } else if (artifact === 'globe') {
-    // Brass armillary celestial sphere sculpture
     const standBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.06, 16), brassMat);
     standBase.position.y = topY + 0.03;
     grp.add(standBase);
@@ -600,7 +587,6 @@ function createDisplayPedestal(
     core.castShadow = true;
     grp.add(core);
   } else {
-    // Glass bell-jar keepsake vitrine with colorful stacked books & wax-sealed letter
     const bookColors = ['#8F3B57', '#2E6A62', '#C98A3A'];
     bookColors.forEach((col, i) => {
       const book = new THREE.Mesh(
@@ -628,7 +614,6 @@ function createDisplayPedestal(
     seal.position.set(0, topY + 0.182, 0);
     grp.add(seal);
 
-    // Translucent glass dome
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: '#EEF6FA',
       transparent: true,
@@ -657,7 +642,7 @@ function createDisplayPedestal(
   return grp;
 }
 
-export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMuseumWorld {
+export function buildMuseumWorld(museum: MuseumData, maxAniso: number, showEmptySlots = true): BuiltMuseumWorld {
   const root = new THREE.Group();
   const theme = museum.theme;
   const H = Math.max(4.2, Math.min(5.6, theme.ceilingHeight || 4.7));
@@ -701,7 +686,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
       metalness: 0.02,
     });
 
-  // Helper to build a room shell (floor, runner, ceiling, left/right walls, baseboards, crown moulding)
   const buildRoomShell = (
     zFront: number,
     zBack: number,
@@ -727,7 +711,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
       runner.receiveShadow = true;
       root.add(runner);
 
-      // Gold woven edge trim strips flanking the carpet runner
       const borderMat = new THREE.MeshStandardMaterial({
         color: '#D4AF5A',
         roughness: 0.48,
@@ -763,7 +746,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     rightWall.receiveShadow = true;
     root.add(rightWall);
 
-    // Baseboards & crown moulding
     const baseGeo = new THREE.BoxGeometry(0.08, 0.22, len);
     const crownGeo = new THREE.BoxGeometry(0.14, 0.18, len);
     [-1, 1].forEach((dir) => {
@@ -774,7 +756,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
       root.add(base, crown);
     });
 
-    // Fluted pilasters placed cleanly at room corners & explicit bay dividers (never overlapping exhibits!)
     const pilasterZs =
       explicitPilasterZs && explicitPilasterZs.length > 0
         ? explicitPilasterZs
@@ -791,7 +772,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     });
   };
 
-  // Helper to mount a floor navigation stepping stone
   const addNavDisc = (x: number, z: number, label: string, room: RoomId, targetPos: THREE.Vector3, lookAt: THREE.Vector3) => {
     const disc = new THREE.Mesh(
       new THREE.PlaneGeometry(1.15, 1.15),
@@ -809,7 +789,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     navDiscs.push({ mesh: disc, targetPos, lookAt, room, label });
   };
 
-  // Helper to mount an exhibit on a side or back wall and record ideal close-up camera stand point
   const placeExhibit = (
     exhibit: BuiltExhibit,
     x: number,
@@ -846,7 +825,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     spawnLookAt: new THREE.Vector3(0, 1.78, -5),
   });
 
-  // Back wall behind visitor with decorative double entrance doors
   const backEntranceWall = new THREE.Mesh(new THREE.PlaneGeometry(entW, H), makeWallMat(2, 1));
   backEntranceWall.position.set(0, H / 2, entFront);
   backEntranceWall.rotation.y = Math.PI;
@@ -883,7 +861,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(tR);
   }
 
-  // Curated colorful pedestals & brass wall sconces in the Entrance Hall
   const entPedL = createDisplayPedestal(theme, contactTex, 'vase');
   entPedL.position.set(-entW / 2 + 1.15, 0, entFront - 1.5);
   const entPedR = createDisplayPedestal(theme, contactTex, 'globe');
@@ -902,34 +879,38 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(sconce);
   });
 
-  // Mount Entrance Hall exhibits cleanly spaced along the unobstructed side walls
+  // Entrance Hall: always show at least 3 frame slots per wall (filled + empty placeholders)
   const entLeft = museum.exhibits.filter((e) => e.room === 'entrance' && e.wall !== 'right');
   const entRight = museum.exhibits.filter((e) => e.room === 'entrance' && e.wall === 'right');
   const placeEntranceSide = (list: typeof entLeft, side: -1 | 1) => {
+    const slotCount = Math.max(3, list.length);
     const usableStart = entFront - 2.4;
     const usableEnd = entBack + 2.4;
     const span = usableStart - usableEnd;
-    list.forEach((ex, i) => {
-      const z = list.length === 1 ? (usableStart + usableEnd) / 2 : usableStart - (i / (list.length - 1)) * span;
+    for (let i = 0; i < slotCount; i++) {
+      const z = slotCount === 1 ? (usableStart + usableEnd) / 2 : usableStart - (i / (slotCount - 1)) * span;
+      const ex = list[i];
+      if (!ex && !showEmptySlots) continue;
+      const built = ex
+        ? buildExhibitDisplay(ex, theme, maxAniso, true)
+        : buildEmptyFrameSlot('entrance', side === -1 ? i * 2 : i * 2 + 1, theme, false);
       placeExhibit(
-        buildExhibitDisplay(ex, theme, maxAniso, true),
+        built,
         side * (entW / 2 - 0.04),
         1.88,
         z,
         side === -1 ? Math.PI / 2 : -Math.PI / 2,
         2.8
       );
-    });
+    }
   };
   placeEntranceSide(entLeft, -1);
   placeEntranceSide(entRight, 1);
 
-  // Floor navigation discs in Entrance Hall
   addNavDisc(-2.1, 0.8, 'Left Wall', 'entrance', new THREE.Vector3(-1.3, 1.68, 0.4), new THREE.Vector3(-entW / 2, 1.85, 0.2));
   addNavDisc(2.1, 0.8, 'Right Wall', 'entrance', new THREE.Vector3(1.3, 1.68, 0.4), new THREE.Vector3(entW / 2, 1.85, 0.2));
   addNavDisc(0, -3.2, 'The Gallery', 'corridor', new THREE.Vector3(0, 1.68, -7.8), new THREE.Vector3(0, 1.85, -24));
 
-  // Partition arch leading into the Long Main Corridor
   const arch1 = createArchPartitionWall(entW, H, 3.3, 3.3, 0.36, theme.archStyle, makeWallMat(2, 1), trimMat);
   arch1.position.set(0, 0, entBack);
   root.add(arch1);
@@ -951,7 +932,7 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   const corLeft = museum.exhibits.filter((e) => e.room === 'corridor' && e.wall !== 'right');
   const corRight = museum.exhibits.filter((e) => e.room === 'corridor' && e.wall === 'right');
   const maxCorCount = Math.max(corLeft.length, corRight.length);
-  const corBayCount = Math.max(3, maxCorCount);
+  const corBayCount = Math.max(4, maxCorCount);
   const corLen = corFront - corBack;
   const corBayLen = corLen / corBayCount;
   const corPilasterZs: number[] = [];
@@ -969,7 +950,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     spawnLookAt: new THREE.Vector3(0, 1.8, -28),
   });
 
-  // Hanging chandeliers down the corridor centerline
   if (theme.showChandeliers) {
     for (let cz = -9.5; cz >= corBack + 3; cz -= 5.8) {
       const p = createPendantLight(theme, H);
@@ -984,7 +964,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(b1);
   }
 
-  // Ornate warm wall sconces mounted directly on interior pilasters (never colliding with paintings!)
   corPilasterZs.slice(1, -1).forEach((sz) => {
     const scL = createWallSconce(theme);
     scL.position.set(-corW / 2 + 0.13, 2.55, sz);
@@ -995,21 +974,43 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(scL, scR);
   });
 
-  // Mount every corridor exhibit dead-center inside its own flat wall bay between pilasters
-  corLeft.forEach((ex, i) => {
+  // Fill every bay on both corridor walls with either an exhibit or an empty clickable slot
+  for (let i = 0; i < corBayCount; i++) {
     const z = corFront - (i + 0.5) * corBayLen;
-    const y = 1.86 + (i % 2 === 0 ? 0.04 : -0.04);
-    placeExhibit(buildExhibitDisplay(ex, theme, maxAniso, true), -corW / 2 + 0.04, y, z, Math.PI / 2, 2.55);
-  });
-  corRight.forEach((ex, i) => {
-    const z = corFront - (i + 0.5) * corBayLen;
-    const y = 1.86 + (i % 2 === 0 ? -0.04 : 0.04);
-    placeExhibit(buildExhibitDisplay(ex, theme, maxAniso, true), corW / 2 - 0.04, y, z, -Math.PI / 2, 2.55);
-  });
+    const leftEx = corLeft[i];
+    const rightEx = corRight[i];
+
+    if (leftEx || showEmptySlots) { // <-- WRAP LEFT
+      const builtLeft = leftEx
+        ? buildExhibitDisplay(leftEx, theme, maxAniso, true)
+        : buildEmptyFrameSlot('corridor', i * 2, theme, false);
+      placeExhibit(
+        builtLeft,
+        -corW / 2 + 0.04,
+        1.86 + (i % 2 === 0 ? 0.04 : -0.04),
+        z,
+        Math.PI / 2,
+        2.55
+      );
+    }
+
+    if (rightEx || showEmptySlots) { // <-- WRAP RIGHT
+      const builtRight = rightEx
+        ? buildExhibitDisplay(rightEx, theme, maxAniso, true)
+        : buildEmptyFrameSlot('corridor', i * 2 + 1, theme, false);
+      placeExhibit(
+        builtRight,
+        corW / 2 - 0.04,
+        1.86 + (i % 2 === 0 ? -0.04 : 0.04),
+        z,
+        -Math.PI / 2,
+        2.55
+      );
+    }
+  }
 
   addNavDisc(0, -15.0, 'Keep Walking', 'corridor', new THREE.Vector3(0, 1.68, -21.2), new THREE.Vector3(0, 1.8, -32));
 
-  // Partition arch leading into Atrium / Featured Pavilion
   const atrW = 10.4;
   const atrFront = corBack;
   const atrBack = atrFront - 12.5;
@@ -1037,14 +1038,12 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     spawnLookAt: new THREE.Vector3(0, 1.9, atrBack + 1.0),
   });
 
-  // Flanking wing walls connecting narrower corridor to wider atrium
   [-1, 1].forEach((dir) => {
     const wing = new THREE.Mesh(new THREE.PlaneGeometry((atrW - corW) / 2 + 0.2, H), makeWallMat(1, 1));
     wing.position.set(dir * (corW / 2 + (atrW - corW) / 4), H / 2, atrFront);
     root.add(wing);
   });
 
-  // Sculpted Atrium greenery & gallery bench
   if (theme.showPlants) {
     const atL = createPottedTree(theme, contactTex);
     atL.position.set(-atrW / 2 + 1.2, 0, atrFront - 2.6);
@@ -1059,14 +1058,12 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(b2);
   }
 
-  // Atrium display pedestals (keepsake bell-jar vitrine & floral vase) + flanking sconces
   const atrPedL = createDisplayPedestal(theme, contactTex, 'vitrine');
   atrPedL.position.set(-atrW / 2 + 1.25, 0, atrBack + 1.65);
   const atrPedR = createDisplayPedestal(theme, contactTex, 'vase');
   atrPedR.position.set(atrW / 2 - 1.25, 0, atrBack + 1.65);
   root.add(atrPedL, atrPedR);
 
-  // Velvet rope cordon framing the Featured Exhibit
   const featStanchion = createVelvetStanchionPair(theme, contactTex, 2.3);
   featStanchion.rotation.y = Math.PI / 2;
   featStanchion.position.set(-atrW / 2 + 1.15, 0, atrFront - 6.6);
@@ -1078,58 +1075,51 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(sconce);
   });
 
-  // Dedicated Featured Exhibit mounted on left-of-center backdrop panel, with large handwritten story panel beside it!
   const featuredList = museum.exhibits.filter((e) => e.room === 'featured');
   const mainFeatured = featuredList[0];
-  if (mainFeatured) {
-    const layout = mainFeatured.featuredLayout || 'photo-left';
-    const exObj = buildExhibitDisplay(mainFeatured, theme, maxAniso, false);
-    const storyTex = createFeaturedStoryPanelTexture(
-      mainFeatured.title,
-      mainFeatured.date,
-      mainFeatured.story,
-      theme
-    );
-    const storyPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.2, 2.4),
-      new THREE.MeshStandardMaterial({ map: storyTex, roughness: 0.88 })
-    );
-    const panelBack = new THREE.Mesh(
-      new THREE.BoxGeometry(3.26, 2.46, 0.04),
-      trimMat
-    );
+  const featLayout = mainFeatured?.featuredLayout || 'photo-left';
+  const featBuilt = mainFeatured
+    ? buildExhibitDisplay(mainFeatured, theme, maxAniso, false)
+    : buildEmptyFrameSlot('featured', 0, theme, false);
 
-    if (layout === 'photo-right') {
-      // Frame on right wall, handwritten story panel on left wall
-      placeExhibit(exObj, atrW / 2 - 0.04, 2.18, atrFront - 6.6, -Math.PI / 2, 3.4);
-      panelBack.position.set(-atrW / 2 + 0.04, 2.15, atrFront - 6.6);
-      panelBack.rotation.y = Math.PI / 2;
-      storyPanel.position.set(-atrW / 2 + 0.07, 2.15, atrFront - 6.6);
-      storyPanel.rotation.y = Math.PI / 2;
-    } else if (layout === 'centered') {
-      // Large centered display on left wall with story plaque directly beneath
-      placeExhibit(exObj, -atrW / 2 + 0.04, 2.75, atrFront - 6.6, Math.PI / 2, 3.8);
-      panelBack.scale.set(0.76, 0.52, 1);
-      storyPanel.scale.set(0.76, 0.52, 1);
-      panelBack.position.set(-atrW / 2 + 0.04, 0.96, atrFront - 6.6);
-      panelBack.rotation.y = Math.PI / 2;
-      storyPanel.position.set(-atrW / 2 + 0.07, 0.96, atrFront - 6.6);
-      storyPanel.rotation.y = Math.PI / 2;
-    } else {
-      // Default: ornate frame on left wall, handwritten story panel on right wall
-      placeExhibit(exObj, -atrW / 2 + 0.04, 2.18, atrFront - 6.6, Math.PI / 2, 3.4);
-      panelBack.position.set(atrW / 2 - 0.04, 2.15, atrFront - 6.6);
-      panelBack.rotation.y = -Math.PI / 2;
-      storyPanel.position.set(atrW / 2 - 0.07, 2.15, atrFront - 6.6);
-      storyPanel.rotation.y = -Math.PI / 2;
-    }
-    root.add(panelBack, storyPanel);
+  const storyTex = createFeaturedStoryPanelTexture(
+    mainFeatured?.title || 'Featured Memory',
+    mainFeatured?.date || '',
+    mainFeatured?.story || 'Click the frame to upload a photo or video and write your story here.',
+    theme
+  );
+  const storyPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 2.4),
+    new THREE.MeshStandardMaterial({ map: storyTex, roughness: 0.88 })
+  );
+  const panelBack = new THREE.Mesh(new THREE.BoxGeometry(3.26, 2.46, 0.04), trimMat);
+
+  if (featLayout === 'photo-right') {
+    placeExhibit(featBuilt, atrW / 2 - 0.04, 2.18, atrFront - 6.6, -Math.PI / 2, 3.4);
+    panelBack.position.set(-atrW / 2 + 0.04, 2.15, atrFront - 6.6);
+    panelBack.rotation.y = Math.PI / 2;
+    storyPanel.position.set(-atrW / 2 + 0.07, 2.15, atrFront - 6.6);
+    storyPanel.rotation.y = Math.PI / 2;
+  } else if (featLayout === 'centered') {
+    placeExhibit(featBuilt, -atrW / 2 + 0.04, 2.75, atrFront - 6.6, Math.PI / 2, 3.8);
+    panelBack.scale.set(0.76, 0.52, 1);
+    storyPanel.scale.set(0.76, 0.52, 1);
+    panelBack.position.set(-atrW / 2 + 0.04, 0.96, atrFront - 6.6);
+    panelBack.rotation.y = Math.PI / 2;
+    storyPanel.position.set(-atrW / 2 + 0.07, 0.96, atrFront - 6.6);
+    storyPanel.rotation.y = Math.PI / 2;
+  } else {
+    placeExhibit(featBuilt, -atrW / 2 + 0.04, 2.18, atrFront - 6.6, Math.PI / 2, 3.4);
+    panelBack.position.set(atrW / 2 - 0.04, 2.15, atrFront - 6.6);
+    panelBack.rotation.y = -Math.PI / 2;
+    storyPanel.position.set(atrW / 2 - 0.07, 2.15, atrFront - 6.6);
+    storyPanel.rotation.y = -Math.PI / 2;
   }
+  root.add(panelBack, storyPanel);
 
   addNavDisc(0, atrFront - 2.2, 'Featured Exhibit', 'featured', new THREE.Vector3(0, 1.68, atrFront - 6.6), new THREE.Vector3(-atrW / 2, 2.1, atrFront - 6.6));
   addNavDisc(0, atrBack + 1.6, 'Scrapbook Wall', 'scrapbook', new THREE.Vector3(0, 1.68, atrBack - 4.2), new THREE.Vector3(0, 2.0, atrBack - 10));
 
-  // Partition arch leading to Scrapbook Wall Room
   const scrW = 10.4;
   const scrFront = atrBack;
   const scrBack = scrFront - 11;
@@ -1138,7 +1128,7 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   root.add(arch3);
 
   // =========================================================================
-  // ROOM 4 — THE SCRAPBOOK & PHOTO COLLAGE WALL
+  // ROOM 4 — THE SCRAPBOOK & PHOTO COLLAGE WALL (Always 10 slots!)
   // =========================================================================
   buildRoomShell(scrFront, scrBack, scrW, 3, false, [scrFront, scrBack]);
   rooms.push({
@@ -1150,7 +1140,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     spawnLookAt: new THREE.Vector3(-scrW / 2, 2.0, (scrFront + scrBack) / 2),
   });
 
-  // Scrapbook craft backdrop panels harmonized with theme (no glaring white wall)
   const scrPaperMat = new THREE.MeshStandardMaterial({
     color: theme.wallSecondaryColor,
     roughness: 0.94,
@@ -1174,7 +1163,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   scrSign.rotation.y = Math.PI / 2;
   root.add(scrSign);
 
-  // Arrange scrapbook collage exhibits in a joyful, non-overlapping 2-wall mosaic!
   const scrExhibits = museum.exhibits.filter((e) => e.room === 'scrapbook');
   const scrZCenter = (scrFront + scrBack) / 2;
   const slotsLeft = [
@@ -1191,8 +1179,13 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     [scrZCenter + 1.2, 1.22],
     [scrZCenter - 1.2, 1.22],
   ];
-  scrExhibits.forEach((ex, i) => {
-    const built = buildExhibitDisplay(ex, theme, maxAniso, false, true);
+  const totalScrapbookSlots = Math.max(10, scrExhibits.length);
+  for (let i = 0; i < totalScrapbookSlots; i++) {
+    const ex = scrExhibits[i];
+    if (!ex && !showEmptySlots) continue;
+    const built = ex
+      ? buildExhibitDisplay(ex, theme, maxAniso, false, true)
+      : buildEmptyFrameSlot('scrapbook', i, theme, true);
     if (i < 5) {
       const [z, y] = slotsLeft[i % slotsLeft.length];
       placeExhibit(built, -scrW / 2 + 0.05, y, z, Math.PI / 2, 2.8);
@@ -1200,11 +1193,10 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
       const [z, y] = slotsRight[(i - 5) % slotsRight.length];
       placeExhibit(built, scrW / 2 - 0.05, y, z, -Math.PI / 2, 2.8);
     }
-  });
+  }
 
   addNavDisc(0, scrBack + 1.5, 'Final Room', 'final', new THREE.Vector3(0, 1.68, scrBack - 2.8), new THREE.Vector3(0, 2.0, scrBack - 9));
 
-  // Partition arch leading to Final Intimate Room
   const finW = 8.8;
   const finFront = scrBack;
   const finBack = finFront - 9.5;
@@ -1213,7 +1205,7 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   root.add(arch4);
 
   // =========================================================================
-  // ROOM 5 — THE FINAL INTIMATE ROOM ("And There Is Still So Much More…")
+  // ROOM 5 — THE FINAL INTIMATE ROOM
   // =========================================================================
   buildRoomShell(finFront, finBack, finW, 2, true, [finFront, finBack]);
   rooms.push({
@@ -1236,11 +1228,12 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   endWall.receiveShadow = true;
   root.add(endWall);
 
-  // Centerpiece exhibit + final room message plaque
   const finalExhibit = museum.exhibits.find((e) => e.room === 'final');
-  if (finalExhibit) {
-    placeExhibit(buildExhibitDisplay(finalExhibit, theme, maxAniso, false), -1.8, 2.22, finBack + 0.04, 0, 3.8);
-  }
+  const finBuilt = finalExhibit
+    ? buildExhibitDisplay(finalExhibit, theme, maxAniso, false)
+    : buildEmptyFrameSlot('final', 0, theme, false);
+  placeExhibit(finBuilt, -1.8, 2.22, finBack + 0.04, 0, 3.8);
+
   const finalLetterTex = createFeaturedStoryPanelTexture(
     museum.invitation.finalRoomTitle || 'And there is still so much more…',
     museum.invitation.dateLabel || '',
@@ -1256,7 +1249,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   finalLetterBack.position.set(1.85, 2.22, finBack + 0.03);
   root.add(finalLetterBack, finalLetter);
 
-  // Warm lanterns & colorful pedestal accents flanking the final wall
   const lanL = createFloorLantern(theme);
   lanL.position.set(-2.9, 0, finBack + 1.1);
   const lanR = createFloorLantern(theme);
@@ -1269,7 +1261,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
   finPedR.position.set(finW / 2 - 1.0, 0, finFront - 2.2);
   root.add(finPedL, finPedR);
 
-  // Interactive "Leave a Memory" Guestbook Pedestal centered in the final room
   let guestbookPedestalHit: THREE.Mesh | null = null;
   if (museum.privacy.guestbookEnabled) {
     const pedGrp = new THREE.Group();
@@ -1292,7 +1283,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     col.receiveShadow = true;
     pedGrp.add(col);
 
-    // Tilted open guestbook cover & page
     const book = new THREE.Mesh(
       new THREE.BoxGeometry(0.56, 0.05, 0.42),
       new THREE.MeshStandardMaterial({ color: theme.paperColor, roughness: 0.85 })
@@ -1323,7 +1313,6 @@ export function buildMuseumWorld(museum: MuseumData, maxAniso: number): BuiltMus
     root.add(pedGrp);
   }
 
-  // Gentle floating dust / starlight particles spanning the museum
   const pCount = 140;
   const positions = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {

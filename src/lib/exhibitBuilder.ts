@@ -381,3 +381,76 @@ export function buildExhibitDisplay(
     cameraStandPos: new THREE.Vector3(),
   };
 }
+export function buildEmptyFrameSlot(
+  room: string,
+  slotIndex: number,
+  theme: ThemeConfig,
+  isScrapbook = false
+): BuiltExhibit {
+  const placeholderExhibit: MemoryExhibit = {
+    id: `empty-slot-${room}-${slotIndex}`,
+    title: isScrapbook ? 'Add to Scrapbook' : 'Add Photo or Video',
+    date: '',
+    location: '',
+    caption: 'Click to upload',
+    story: '',
+    quote: '',
+    media: [],
+    room: room as MemoryExhibit['room'],
+    wall: isScrapbook ? 'center' : slotIndex % 2 === 0 ? 'left' : 'right',
+    slotIndex,
+    frameStyle: isScrapbook ? 'polaroid' : theme.defaultFrameStyle,
+    scale: isScrapbook ? 0.92 : 0.98,
+    rotationDeg: isScrapbook ? ((slotIndex % 3) - 1) * 3 : 0,
+    tapeStyle: isScrapbook ? 'washi-cream' : 'none',
+  };
+
+  const built = buildExhibitDisplay(
+    placeholderExhibit,
+    theme,
+    4,
+    !isScrapbook,
+    isScrapbook
+  );
+
+  // Subtle dashed-feel placeholder canvas so users clearly see it's an empty slot
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 384;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#F5F0E8';
+  ctx.fillRect(0, 0, 512, 384);
+  ctx.strokeStyle = '#C8BEB0';
+  ctx.lineWidth = 6;
+  ctx.setLineDash([16, 12]);
+  ctx.strokeRect(24, 24, 464, 336);
+  ctx.fillStyle = '#8C8175';
+  ctx.font = '600 44px "DM Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('+', 256, 178);
+  ctx.font = '500 22px "DM Sans", sans-serif';
+  ctx.fillText(isScrapbook ? 'Add Scrapbook Photo' : 'Empty Frame', 256, 224);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+
+  built.group.traverse((obj) => {
+    if (obj instanceof THREE.Mesh && obj.geometry instanceof THREE.PlaneGeometry) {
+      const mat = obj.material as THREE.MeshStandardMaterial;
+      if (mat && mat.color && mat.color.getHexString() === 'e8e1dc') {
+        mat.map = tex;
+        mat.color.set('#FFFFFF');
+        mat.needsUpdate = true;
+      }
+    }
+  });
+
+  built.hitMesh.userData = {
+    exhibitId: placeholderExhibit.id,
+    kind: 'empty-slot',
+    room,
+    slotIndex,
+  };
+
+  return built;
+}

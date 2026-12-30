@@ -363,61 +363,116 @@ export function createPlaqueTexture(
   c.height = h;
   const ctx = c.getContext('2d')!;
 
-  let bg = '#FFFDF9';
-  let border = '#E6D6DC';
-  let titleCol = theme.accentColor;
-  let bodyCol = '#4A3B3E';
+  // Warm, elegant gallery-ivory palette by default (replaces the heavy black box)
+  let bg = '#FAF6EF';
+  let innerBorder = '#D6C29F';
+  let outerBorder = '#E8DEC9';
+  let titleCol = '#2C221E';
+  let dateCol = '#8C7456';
+  let bodyCol = '#4F433E';
+  let dividerCol = '#DFD1B8';
 
   if (plaqueStyle === 'brass') {
-    bg = '#30241A';
-    border = '#C89B4D';
-    titleCol = '#E4C178';
-    bodyCol = '#EFE5D6';
+    // Soft champagne-ivory with antique gold trim
+    bg = '#F8F2E6';
+    innerBorder = '#C8A35A';
+    outerBorder = '#E5D3B3';
+    titleCol = '#3A2B1D';
+    dateCol = '#9A7638';
+    bodyCol = '#544637';
+    dividerCol = '#D9C08C';
   } else if (plaqueStyle === 'minimal-white') {
     bg = '#FFFFFF';
-    border = '#E2E2DC';
-    titleCol = '#1F1F1D';
-    bodyCol = '#5C5C56';
+    innerBorder = '#E0DCD5';
+    outerBorder = '#F0ECE6';
+    titleCol = '#1F1E1C';
+    dateCol = '#7A756D';
+    bodyCol = '#4F4C47';
+    dividerCol = '#E6E2DC';
   } else if (plaqueStyle === 'chalk') {
-    bg = '#1F2644';
-    border = '#C9AA60';
-    titleCol = '#F2D893';
-    bodyCol = '#D9E0F2';
+    // Soft slate-ivory instead of harsh navy/black
+    bg = '#F4F5F8';
+    innerBorder = '#B8A88A';
+    outerBorder = '#DCE0EA';
+    titleCol = '#262C40';
+    dateCol = '#6E748A';
+    bodyCol = '#444A5E';
+    dividerCol = '#CFD4E2';
   } else if (plaqueStyle === 'pastel-note') {
-    bg = '#FBF0EC';
-    border = '#E6C2CE';
-    titleCol = theme.accentColor;
+    bg = '#FDF5F2';
+    innerBorder = '#DFB6C1';
+    outerBorder = '#F0DCE2';
+    titleCol = theme.accentColor || '#7A4252';
+    dateCol = '#9C6B78';
     bodyCol = '#523B40';
+    dividerCol = '#E6C8D1';
   }
 
+  // Background fill with subtle rounded corners
   ctx.fillStyle = bg;
   ctx.beginPath();
-  ctx.roundRect(6, 6, w - 12, h - 12, 12);
+  ctx.roundRect(4, 4, w - 8, h - 8, 10);
   ctx.fill();
-  ctx.strokeStyle = border;
-  ctx.lineWidth = 4;
+
+  // Outer soft border
+  ctx.strokeStyle = outerBorder;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, w - 12, h - 12, 9);
   ctx.stroke();
 
+  // Inner fine museum-gold frame
+  ctx.strokeStyle = innerBorder;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(14, 14, w - 28, h - 28, 5);
+  ctx.stroke();
+
+  // Small decorative corner dots
+  const corners = [
+    [22, 22],
+    [w - 22, 22],
+    [22, h - 22],
+    [w - 22, h - 22],
+  ];
+  ctx.fillStyle = innerBorder;
+  corners.forEach(([cx, cy]) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Title
   ctx.textAlign = 'left';
   ctx.fillStyle = titleCol;
-  ctx.font = '600 44px "Caveat", cursive';
-  ctx.fillText(truncate(exhibit.title, 34), 32, 62);
+  ctx.font = '600 42px "Caveat", cursive';
+  ctx.fillText(truncate(exhibit.title || 'Untitled Memory', 34), 38, 66);
 
+  // Date & Location line (only shown when present)
+  const metaParts = [exhibit.date, exhibit.location].filter(Boolean);
+  if (metaParts.length > 0) {
+    ctx.fillStyle = dateCol;
+    ctx.font = '600 16px "DM Sans", sans-serif';
+    ctx.fillText(truncate(metaParts.join('  •  ').toUpperCase(), 52), 38, 96);
+  }
+
+  // Thin elegant divider line
+  ctx.strokeStyle = dividerCol;
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.moveTo(38, 110);
+  ctx.lineTo(w - 38, 110);
+  ctx.stroke();
+
+  // Caption / story
   ctx.fillStyle = bodyCol;
-  ctx.globalAlpha = 0.68;
-  ctx.font = '500 18px "DM Sans", sans-serif';
-  ctx.fillText(exhibit.date.toUpperCase(), 32, 94);
-  ctx.globalAlpha = 1;
-
-  // Wrapped caption lines
-  ctx.font = '400 22px "DM Sans", sans-serif';
-  wrapText(ctx, exhibit.caption || exhibit.story, 32, 132, w - 64, 28, 2);
+  ctx.font = '400 21px "DM Sans", sans-serif';
+  wrapText(ctx, exhibit.caption || exhibit.story || '', 38, 140, w - 76, 26, 2);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-
 export function createFeaturedStoryPanelTexture(
   title: string,
   date: string,

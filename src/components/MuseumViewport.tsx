@@ -19,6 +19,7 @@ interface Props {
   onUserInteract?: () => void;
   embeddedPreview?: boolean;
   previewRoom?: RoomId;
+  isVisitor?: boolean;
 }
 
 const _forward = new THREE.Vector3();
@@ -42,7 +43,7 @@ function detectSoftwareGl(): boolean {
 }
 
 export const MuseumViewport = forwardRef<MuseumViewportHandle, Props>(
-  ({ museum, onSelectExhibit, onOpenGuestbook, onRoomChange, onUserInteract, embeddedPreview = false, previewRoom }, ref) => {
+  ({ museum, onSelectExhibit, onOpenGuestbook, onRoomChange, onUserInteract, embeddedPreview = false, previewRoom, isVisitor = false }, ref) => {
     const mountRef = useRef<HTMLDivElement | null>(null);
     const callbacksRef = useRef({ onSelectExhibit, onOpenGuestbook, onRoomChange, onUserInteract });
     callbacksRef.current = { onSelectExhibit, onOpenGuestbook, onRoomChange, onUserInteract };
@@ -270,7 +271,7 @@ export const MuseumViewport = forwardRef<MuseumViewportHandle, Props>(
         if (hits.length > 0) {
           renderer.domElement.style.cursor = 'pointer';
           const kind = hits[0].object.userData.kind;
-          if (kind === 'exhibit') {
+          if (kind === 'exhibit' || kind === 'empty-slot') {
             hoveredExhibitId = hits[0].object.userData.exhibitId;
           }
         } else {
@@ -312,7 +313,7 @@ export const MuseumViewport = forwardRef<MuseumViewportHandle, Props>(
         const kind = hitObj.userData.kind;
 
         callbacksRef.current.onUserInteract?.();
-        if (kind === 'exhibit') {
+        if (kind === 'exhibit' || kind === 'empty-slot') {
           const id = hitObj.userData.exhibitId as string;
           callbacksRef.current.onSelectExhibit?.(id);
         } else if (kind === 'nav-disc') {
@@ -553,7 +554,7 @@ export const MuseumViewport = forwardRef<MuseumViewportHandle, Props>(
         lightsGroup.add(pt);
       });
 
-      const world = buildMuseumWorld(museum, maxAniso);
+      const world = buildMuseumWorld(museum, maxAniso, !isVisitor);
       scene.add(world.root);
       stateRef.current.world = world;
 
@@ -565,7 +566,7 @@ export const MuseumViewport = forwardRef<MuseumViewportHandle, Props>(
           setGlideTo(zone.spawnPos, zone.spawnLookAt);
         }
       }
-    }, [museum, previewRoom]);
+}, [museum, previewRoom, isVisitor]);
 
     return <div ref={mountRef} className="w-full h-full relative" />;
   }
