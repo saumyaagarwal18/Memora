@@ -10,7 +10,7 @@ import {
 import { createBlankMuseum } from './data/sampleMuseum';
 import { THEME_PRESETS } from './data/themes';
 import { audioEngine } from './lib/audioEngine';
-import { decodeSharedMuseumFromUrl } from './lib/shareLink';
+import { loadSharedMuseum } from './lib/shareLink';
 import { InvitationScreen } from './components/InvitationScreen';
 import { LetterScreen } from './components/LetterScreen';
 import { MuseumViewport, MuseumViewportHandle } from './components/MuseumViewport';
@@ -21,29 +21,23 @@ import { GuestbookModal } from './components/GuestbookModal';
 import { CreatorStudio } from './components/CreatorStudio';
 
 export default function App() {
-  const sharedSnapshot = useMemo(() => decodeSharedMuseumFromUrl(), []);
-
   const [museums, setMuseums] = useState<MuseumData[]>(() => {
-    const local = loadMuseums();
-    if (sharedSnapshot) {
-      return [sharedSnapshot, ...local.filter((m) => m.id !== sharedSnapshot.id)];
-    }
-    return local;
+    return loadMuseums();
   });
   const [creator, setCreator] = useState<CreatorProfile | null>(() => getActiveCreator());
 
-  // Determine initial route from URL query string or hash snapshot
+  // Determine initial route from URL query string
   const urlParams = useMemo(() => {
     if (typeof window === 'undefined') return new URLSearchParams();
     return new URLSearchParams(window.location.search);
   }, []);
 
   const sharedSlug = urlParams.get('museum');
+  const shareId = urlParams.get('m');
   const startInCreator = urlParams.get('mode') === 'creator';
-  const isVisitorLink = Boolean(sharedSnapshot || sharedSlug);
+  const isVisitorLink = Boolean(sharedSlug || shareId);
 
   const [activeMuseumId, setActiveMuseumId] = useState<string>(() => {
-    if (sharedSnapshot) return sharedSnapshot.id;
     const initial = loadMuseums();
     if (sharedSlug) {
       const match = initial.find((m) => m.slug === sharedSlug || m.id === sharedSlug);
@@ -59,6 +53,21 @@ export default function App() {
   const [selectedExhibitId, setSelectedExhibitId] = useState<string | null>(null);
   const [showGuestbook, setShowGuestbook] = useState(false);
   const [showHint, setShowHint] = useState(true);
+
+  // Load shared museum from Supabase when someone opens ?m=abc123
+  useEffect(() => {
+    if (!shareId) return;
+
+    loadSharedMuseum(shareId)
+      .then((sharedData) => {
+        if (!sharedData) return;
+        const museumData = sharedData as MuseumData;
+        setMuseums((prev) => [museumData, ...prev.filter((m) => m.id !== museumData.id)]);
+        setActiveMuseumId(museumData.id);
+        setScreen('invitation');
+      })
+      .catch((err) => console.error('Failed to load shared museum:', err));
+  }, [shareId]);
 
   // Music state persists continuously across rooms
   const [trackIndex, setTrackIndex] = useState(0);

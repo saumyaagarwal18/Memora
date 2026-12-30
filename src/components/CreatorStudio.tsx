@@ -23,13 +23,12 @@ import { THEME_LIST, THEME_PRESETS } from '../data/themes';
 import { createBlankMuseum, STARTER_TEMPLATES } from '../data/sampleMuseum';
 import { ARTWORK_CATALOG } from '../lib/artworkGenerator';
 import { extractYoutubeId, getYoutubeThumbUrl } from '../lib/youtubeHelper';
+import { createShareableLink, uploadMediaFile } from '../lib/shareLink';
 import {
   deleteGuestbookEntry,
-  getShareableUrl,
   hashAccessPassword,
   loadGuestbook,
   loadMediaUrl,
-  processAndStoreImage,
   processAndStoreMediaFile,
   registerCreator,
   signInCreator,
@@ -47,6 +46,7 @@ import {
   Copy,
   Eye,
   ImagePlus,
+  Loader2,
   LogOut,
   Mic,
   Music,
@@ -132,6 +132,8 @@ export const CreatorStudio: React.FC<Props> = ({
   const [previewRoom, setPreviewRoom] = useState<RoomId>('entrance');
   const [editingExhibitId, setEditingExhibitId] = useState<string>(activeMuseum.exhibits[0]?.id || '');
   const [copiedLink, setCopiedLink] = useState(false);
+  const [isGeneratingShare, setIsGeneratingShare] = useState(false);
+  const [shortShareUrl, setShortShareUrl] = useState('');
   const [passwordDraft, setPasswordDraft] = useState('');
   const [guestbookItems, setGuestbookItems] = useState<GuestbookEntry[]>([]);
   const [showNewMuseumModal, setShowNewMuseumModal] = useState(false);
@@ -206,10 +208,11 @@ export const CreatorStudio: React.FC<Props> = ({
   const handleCreateNewMuseum = (e: React.FormEvent) => {
     e.preventDefault();
     const tpl = STARTER_TEMPLATES.find((t) => t.id === newTemplateId) || STARTER_TEMPLATES[0];
-    const slugBase = (newName || 'memory-museum')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || 'museum';
+    const slugBase =
+      (newName || 'memory-museum')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'museum';
     const id = `${slugBase}-${Date.now().toString(36).slice(-4)}`;
     const created = createBlankMuseum({
       id,
@@ -251,7 +254,7 @@ export const CreatorStudio: React.FC<Props> = ({
 
   const handleBulkUploadExhibits = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
-    setUploadStatus('Uploading your photos & videos…');
+    setUploadStatus('Uploading your photos & videos to cloud…');
     try {
       const roomOrder: RoomId[] = ['entrance', 'corridor', 'featured', 'scrapbook', 'final'];
       const created: MemoryExhibit[] = [];
@@ -281,19 +284,13 @@ export const CreatorStudio: React.FC<Props> = ({
             : 'right';
 
         const baseTitle = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || `Memory ${count + 1}`;
-        const mediaItem = isVideo
-          ? {
-              id: `v-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              type: 'video' as const,
-              src: await processAndStoreMediaFile(file, 'vid'),
-              aspectRatio: 16 / 9,
-            }
-          : await processAndStoreImage(file, 1280).then(({ src, aspectRatio }) => ({
-              id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              type: 'image' as const,
-              src,
-              aspectRatio,
-            }));
+        const publicUrl = await uploadMediaFile(file);
+        const mediaItem = {
+          id: `${isVideo ? 'v' : 'p'}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          type: isVideo ? ('video' as const) : ('image' as const),
+          src: publicUrl,
+          aspectRatio: isVideo ? 16 / 9 : 4 / 3,
+        };
 
         created.push({
           id: `ex-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
@@ -326,8 +323,9 @@ export const CreatorStudio: React.FC<Props> = ({
         setUploadStatus('Please choose image (JPG/PNG/WebP) or video (MP4/WebM/MOV) files.');
       }
       window.setTimeout(() => setUploadStatus(''), 3500);
-    } catch {
-      setUploadStatus('Upload failed — please try JPG, PNG, WebP, or MP4.');
+    } catch (err) {
+      console.error(err);
+      setUploadStatus('Upload failed — check your Supabase keys & bucket policy.');
     }
   };
 
@@ -367,16 +365,19 @@ export const CreatorStudio: React.FC<Props> = ({
 
   const handleUploadPhotosToExhibit = async (exhibit: MemoryExhibit, files: FileList | null) => {
     if (!files || files.length === 0) return;
-    setUploadStatus('Compressing & saving media…');
+    setUploadStatus('Uploading media to cloud…');
     try {
       const additions = [];
       for (const file of Array.from(files)) {
-        if (file.type.startsWith('video/')) {
-          const src = await processAndStoreMediaFile(file, 'vid');
-          additions.push({ id: `v-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, type: 'video' as const, src, aspectRatio: 16 / 9 });
-        } else if (file.type.startsWith('image/')) {
-          const { src, aspectRatio } = await processAndStoreImage(file, 1280);
-          additions.push({ id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, type: 'image' as const, src, aspectRatio });
+        if (file.type.startsWith('video/') || file.type.startsWith('image/')) {
+          const isVideo = file.type.startsWith('video/');
+          const publicUrl = await uploadMediaFile(file);
+          additions.push({
+            id: `${isVideo ? 'v' : 'p'}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            type: isVideo ? ('video' as const) : ('image' as const),
+            src: publicUrl,
+            aspectRatio: isVideo ? 16 / 9 : 4 / 3,
+          });
         }
       }
       if (additions.length > 0) {
@@ -385,10 +386,11 @@ export const CreatorStudio: React.FC<Props> = ({
           media: replaceDefault ? additions : [...exhibit.media, ...additions],
         });
       }
-      setUploadStatus(`Saved ${additions.length} file(s).`);
+      setUploadStatus(`Uploaded ${additions.length} file(s)!`);
       window.setTimeout(() => setUploadStatus(''), 2500);
-    } catch {
-      setUploadStatus('Upload failed — please try JPG, PNG, WebP, or MP4.');
+    } catch (err) {
+      console.error(err);
+      setUploadStatus('Upload failed — check your Supabase keys & bucket policy.');
     }
   };
 
@@ -477,11 +479,19 @@ export const CreatorStudio: React.FC<Props> = ({
     onUpdateMuseum({ ...activeMuseum, updatedAt: new Date().toISOString(), playlist: copy });
   };
 
-  const handleCopyShare = () => {
-    const link = getShareableUrl(activeMuseum);
-    navigator.clipboard?.writeText(link).catch(() => {});
-    setCopiedLink(true);
-    window.setTimeout(() => setCopiedLink(false), 2200);
+  const handleCopyShare = async () => {
+    try {
+      setIsGeneratingShare(true);
+      const link = shortShareUrl || (await createShareableLink(activeMuseum));
+      setShortShareUrl(link);
+      await navigator.clipboard?.writeText(link);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2200);
+    } catch (err) {
+      console.error('Failed to create share link:', err);
+    } finally {
+      setIsGeneratingShare(false);
+    }
   };
 
   const handleAuthSubmit = (e: React.FormEvent) => {
@@ -496,7 +506,6 @@ export const CreatorStudio: React.FC<Props> = ({
   };
 
   const editingExhibit = activeMuseum.exhibits.find((e) => e.id === editingExhibitId) || activeMuseum.exhibits[0];
-  const shareUrl = getShareableUrl(activeMuseum);
 
   // Local Creator Sign-in Gate (with instant Demo Curator entry)
   if (!creator) {
@@ -1100,7 +1109,7 @@ export const CreatorStudio: React.FC<Props> = ({
                     <span>Upload Photos & Videos to Create Exhibits</span>
                   </div>
                   <span className="text-[11px] text-stone-500">
-                    Select one or multiple JPG, PNG, WebP, MP4, MOV, or WebM files — each hangs automatically in the museum.
+                    Select one or multiple JPG, PNG, WebP, MP4, MOV, or WebM files — saved to cloud so friends can see them too.
                   </span>
                   <input
                     type="file"
@@ -1785,16 +1794,23 @@ export const CreatorStudio: React.FC<Props> = ({
                     <input
                       type="text"
                       readOnly
-                      value={shareUrl}
+                      value={shortShareUrl || 'Click Generate & Copy to create a short link'}
                       className="flex-1 px-3 py-2 text-xs bg-stone-50 border border-stone-200 rounded-lg text-stone-600"
                     />
                     <button
                       type="button"
                       onClick={handleCopyShare}
-                      className="px-3.5 py-2 rounded-lg bg-stone-900 text-white text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                      disabled={isGeneratingShare}
+                      className="px-3.5 py-2 rounded-lg bg-stone-900 text-white text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-60"
                     >
-                      {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copiedLink ? 'Copied' : 'Copy'}</span>
+                      {isGeneratingShare ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : copiedLink ? (
+                        <Check className="w-3.5 h-3.5" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      <span>{isGeneratingShare ? 'Creating…' : copiedLink ? 'Copied' : shortShareUrl ? 'Copy' : 'Generate & Copy'}</span>
                     </button>
                   </div>
 
